@@ -1,0 +1,495 @@
+:root {
+    --cream: #faf8f5;
+    --parchment: #f0ece4;
+    --charcoal: #1c1c1e;
+    --charcoal-soft: #2d2d30;
+    --gold: #b8974a;
+    --gold-light: #c8a96a;
+    --text-muted: #8a8680;
+    --border: #ddd9d1;
+    --error: #c0392b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+/* ─── LEFT PANEL ─────────────────────────────────────────────── */
+.left-panel {
+    width: 48%;
+    background: var(--charcoal);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 64px 60px;
+}
+
+.brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 56px;
+}
+
+.monogram {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--gold);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+}
+
+.brand-name {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 400;
+    letter-spacing: 3px;
+}
+
+.hero-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+}
+
+.hero-heading {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+}
+
+.hero-heading em {
+    font-style: italic;
+    color: var(--gold-light);
+}
+
+.hero-body {
+    color: #5a5855;
+    font-size: 0.92rem;
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 320px;
+}
+
+/* ─── RIGHT PANEL ────────────────────────────────────────────── */
+.right-panel {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 56px;
+    overflow-y: auto;
+}
+
+.form-wrap {
+    width: 100%;
+    max-width: 360px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ─── FORM HEADING ───────────────────────────────────────────── */
+.form-heading {
+    margin-bottom: 36px;
+}
+
+.gold-rule {
+    width: 30px;
+    height: 2px;
+    background: var(--gold);
+    margin-bottom: 14px;
+}
+
+.form-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.85rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    letter-spacing: -0.5px;
+    margin-bottom: 6px;
+}
+
+.form-heading p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+/* ─── FIELDS ─────────────────────────────────────────────────── */
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+}
+
+.field input {
+    width: 100%;
+    padding: 13px 15px;
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    border-radius: 2px;
+}
+
+.field input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 151, 74, 0.1);
+}
+
+.field input::placeholder { color: #c8c3bc; }
+
+/* Side-by-side name fields on sign-up */
+.name-row {
+    display: flex;
+    gap: 14px;
+}
+
+.name-row .field {
+    flex: 1;
+}
+
+/* ─── PASSWORD FIELD ─────────────────────────────────────────── */
+.pw-field {
+    margin-bottom: 20px;
+}
+
+.pw-field .field-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.pw-field .field-row label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--charcoal);
+}
+
+.pw-field input {
+    width: 100%;
+    padding: 13px 15px;
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    border-radius: 2px;
+}
+
+.pw-field input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 151, 74, 0.1);
+}
+
+.forgot-link {
+    font-size: 0.75rem;
+    color: var(--gold);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.forgot-link:hover { opacity: 0.65; }
+
+/* ─── ERROR MESSAGES ─────────────────────────────────────────── */
+.error-msg {
+    font-size: 0.75rem;
+    color: var(--error);
+    margin-top: 6px;
+    display: none;
+}
+
+.error-msg.show { display: block; }
+
+.success-banner {
+    font-size: 0.8rem;
+    color: #6b5a2e;
+    background: rgba(184, 151, 74, 0.08);
+    border-left: 2px solid var(--gold);
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    border-radius: 2px;
+}
+
+/* Server-side error banner (from PHP redirect) */
+.server-error {
+    font-size: 0.8rem;
+    color: var(--error);
+    background: rgba(192, 57, 43, 0.06);
+    border-left: 2px solid var(--error);
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    display: none;
+    border-radius: 2px;
+}
+
+.server-error.show { display: block; }
+
+/* ─── REMEMBER ROW ───────────────────────────────────────────── */
+.remember-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 24px 0 28px;
+}
+
+.remember-row input[type="checkbox"] {
+    accent-color: var(--gold);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.remember-row label {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+/* ─── SUBMIT BUTTON ──────────────────────────────────────────── */
+.sign-in-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+}
+
+.sign-in-btn:hover { background: var(--charcoal-soft); }
+.sign-in-btn:active { transform: scale(0.995); }
+.sign-in-btn.loading { opacity: 0.6; pointer-events: none; }
+
+/* ─── LOGIN FOOTER (register / back toggle) ──────────────────── */
+.login-footer {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--parchment);
+    text-align: center;
+}
+
+.login-footer p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.login-footer button {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    margin-left: 4px;
+    transition: opacity 0.2s;
+}
+
+.login-footer button:hover { opacity: 0.7; }
+
+.role-toggle {
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+ 
+.role-option {
+    flex: 1;
+    cursor: pointer;
+}
+ 
+/* Hide the native radio button */
+.role-option input[type="radio"] {
+    display: none;
+}
+ 
+.role-option span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 0;
+    border: 1.5px solid #d4b896;          /* match your existing border colour */
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #7a6a57;
+    background: transparent;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+ 
+.role-option span i {
+    font-size: 1rem;
+}
+ 
+/* Selected state */
+.role-option input[type="radio"]:checked + span {
+    background: #c9a96e;                  /* your gold accent */
+    border-color: #c9a96e;
+    color: #fff;
+}
+ 
+.role-option span:hover {
+    border-color: #c9a96e;
+    color: #c9a96e;
+}
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.forgot-modal {
+    background: white;
+    padding: 40px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.upload-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1.5px dashed var(--border);
+    border-radius: 3px;
+    padding: 20px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    text-align: center;
+}
+
+.upload-zone:hover,
+.upload-zone.drag-over {
+    border-color: var(--gold);
+    background: var(--gold-faint);
+}
+
+.upload-icon {
+    font-size: 1.4rem;
+    color: var(--text-muted);
+    line-height: 1;
+}
+
+.upload-text {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.upload-link {
+    color: var(--gold);
+    font-weight: 500;
+}
+
+.upload-hint {
+    font-size: 0.72rem;
+    color: #c0bbb5;
+}
+
+#filePreview{
+    margin-bottom:12px;
+}
+
+.file-preview{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+
+    background:var(--parchment);
+    border:1px solid var(--border);
+    border-radius:3px;
+    padding:10px 12px;
+}
+
+.file-preview-left{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    overflow:hidden;
+}
+
+.file-preview-left i{
+    font-size:1.3rem;
+    color:var(--gold);
+}
+
+.file-preview-name{
+    font-size:.82rem;
+    color:var(--text);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    max-width:220px;
+}
+
+.file-remove{
+    width:24px;
+    height:24px;
+    border:none;
+    border-radius:50%;
+    background:rgba(0,0,0,.08);
+    color:var(--text-muted);
+    cursor:pointer;
+    display:grid;
+    place-items:center;
+    transition:.2s;
+}
+
+.file-remove:hover{
+    background:var(--danger);
+    color:#fff;
+}
